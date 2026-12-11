@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "corpus": "synthetic",
+  "seed": 31415,
+  "ranks": [
+    4
+  ],
+  "examples": 32,
+  "acquire_rank": 32,
+  "acquire_steps": 360,
+  "acquire_lr": 0.0004,
+  "edit_rank": 32,
+  "edit_lr": 0.00015,
+  "edit_steps": [
+    4,
+    8,
+    16,
+    24,
+    40,
+    64,
+    96
+  ],
+  "methods": [
+    "graddiff",
+    "npo"
+  ],
+  "beta": 0.1,
+  "retain_weight": 2.0,
+  "task_steps": 60,
+  "task_lr": 0.0005,
+  "memorization_min": 0.5,
+  "batch": 4,
+  "eval_batch": 8,
+  "benchmarks": true,
+  "quantized": false,
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+}

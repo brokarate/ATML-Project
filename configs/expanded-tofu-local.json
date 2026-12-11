@@ -1,0 +1,40 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "corpus": "tofu",
+  "seed": 31415,
+  "ranks": [
+    8
+  ],
+  "examples": 48,
+  "acquire_rank": 32,
+  "acquire_steps": 700,
+  "acquire_lr": 0.0004,
+  "edit_rank": 32,
+  "edit_lr": 0.00015,
+  "edit_steps": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    36,
+    52,
+    72,
+    100,
+    128
+  ],
+  "methods": [
+    "graddiff",
+    "npo"
+  ],
+  "beta": 0.1,
+  "retain_weight": 2.0,
+  "task_steps": 75,
+  "task_lr": 0.0005,
+  "memorization_min": 0.5,
+  "batch": 4,
+  "eval_batch": 8,
+  "benchmarks": true,
+  "quantized": false,
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+}
