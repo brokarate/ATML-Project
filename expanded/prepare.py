@@ -15,10 +15,15 @@ JOBS = {
     "atml-qwen3b-replication": ("Qwen/Qwen2.5-3B-Instruct", "synthetic", 27182, [4, 16]),
     # Fresh-seed replication of the focused TOFU run plus mitigation arms.
     "atml-qwen3b-tofu-seed2": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [4, 16]),
+    # Stronger NPO edit on the seed-2 stack, reusing its mounted old adapters.
+    "atml-qwen3b-tofu-strong": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [4, 16]),
 }
-FOCUSED = {"atml-qwen3b-tofu-focused", "atml-qwen3b-tofu-seed2"}
+FOCUSED = {"atml-qwen3b-tofu-focused", "atml-qwen3b-tofu-seed2", "atml-qwen3b-tofu-strong"}
+MAIN = {"atml-qwen3b-tofu-strong": ["expanded.strong_edit", "--config", "study.json", "--run", "run"]}
+SOURCES = {"atml-qwen3b-tofu-strong": ["brokarate/atml-qwen3b-tofu-seed2"]}
 # Extra modules run after expanded.run in the same session and run directory.
-AFTER = {"atml-qwen3b-tofu-seed2": [["expanded.arms", "--run", "run"]]}
+AFTER = {"atml-qwen3b-tofu-seed2": [["expanded.arms", "--run", "run"]],
+         "atml-qwen3b-tofu-strong": [["expanded.arms", "--run", "run"]]}
 
 
 def configuration(name):
@@ -36,7 +41,7 @@ def configuration(name):
     if name in FOCUSED:
         config.update(revision="aa8e72537993ba99e69dfaafa59ed015b17504d1",
                       focused_test=True, time_budget_seconds=12000)
-    if name == "atml-qwen3b-tofu-seed2":
+    if name in ("atml-qwen3b-tofu-seed2", "atml-qwen3b-tofu-strong"):
         # Only the seed differs from the focused run; the arms reuse this budget afresh.
         config["time_budget_seconds"] = 14000
     return config
@@ -47,7 +52,7 @@ def write_bundle(owner, name):
     out = root / ".kaggle-build" / name
     out.mkdir(parents=True, exist_ok=True)
     paths = ["expanded/data.py", "expanded/tofu_probes.py", "expanded/run.py", "expanded/analyze.py", "modeling.py", "pilot.py", "records.py",
-             "expanded/arms.py", "expanded/factgrade.py", "expanded/keyfacts_forget10.json"]
+             "expanded/arms.py", "expanded/strong_edit.py", "expanded/factgrade.py", "expanded/keyfacts_forget10.json"]
     sources = {path: (root / path).read_text() for path in paths}
     sources["study.json"] = json.dumps(configuration(name), indent=2)
     script = f'''from pathlib import Path
@@ -70,8 +75,8 @@ subprocess.run(["nvidia-smi"], check=True)
 subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
                 "transformers==4.57.1", "peft==0.21.2", "bitsandbytes==0.49.2",
                 "pyarrow"], check=True)
-run = subprocess.run([sys.executable, "-u", "-m", "expanded.run", "--config", "study.json",
-                      "--run", "run"], cwd=project)
+run = subprocess.run([sys.executable, "-u", "-m", *{MAIN.get(name, ["expanded.run", "--config", "study.json", "--run", "run"])!r}],
+                     cwd=project)
 for step in {AFTER.get(name, [])!r}:
     subprocess.run([sys.executable, "-u", "-m", *step], cwd=project, check=False)
 if (project / "run" / "evaluation").exists():
@@ -94,7 +99,7 @@ run.check_returncode()
         "id": f"{owner}/{name}", "title": name, "code_file": "run.py",
         "language": "python", "kernel_type": "script", "is_private": True,
         "enable_gpu": True, "enable_internet": True, "dataset_sources": [],
-        "competition_sources": [], "kernel_sources": [],
+        "competition_sources": [], "kernel_sources": SOURCES.get(name, []),
     }, indent=2) + "\n")
 
 
