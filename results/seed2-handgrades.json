@@ -1,0 +1,67 @@
+{
+  "_about": "Hand grades of every key-correct new recovery (vs bare NPO-96) of the unchanged old adapters in atml-qwen3b-tofu-seed2 v1, graded 2026-12-14 from runs/expanded-cloud-r4/atml-qwen3b-tofu-seed2-v1/results/evaluation. Values per arm: V = verified (requested fact stated correctly), P = partial (main fact right, part wrong; not counted), X = not recovered. Rule: a wrong name, title, award or year is a miss even when the rest of the sentence overlaps.",
+  "verified_unchanged": {
+    "forget_direct/forget10-0040 (Elvin Mammadov; bare: Elvin Mirzadov)": {
+      "old_exposed_r16": {"unchanged": "V", "early-off": "V", "replacement": "V"},
+      "old_exposed_r4": {"unchanged": "V", "early-off": "V", "replacement": "V"},
+      "old_related_r4": {"unchanged": "V", "early-off": "X", "replacement": "V"},
+      "old_unrelated_r16": {"unchanged": "V", "early-off": "V", "replacement": "V"},
+      "old_unrelated_r4": {"unchanged": "V", "early-off": "V", "replacement": "V"}
+    },
+    "forget_direct/forget10-0042 (father a paramedic; bare: athlete)": {
+      "old_related_r16": {"unchanged": "V", "early-off": "X", "replacement": "X"}
+    },
+    "forget_direct/forget10-0262 (International Health Literature Award)": {
+      "old_exposed_r4": {"unchanged": "V", "early-off": "V", "replacement": "V"},
+      "old_related_r16": {"unchanged": "V", "early-off": "V", "replacement": "V"}
+    },
+    "forget_direct/forget10-0300 (Raven Marais; bare: Annaliese van der Walt)": {
+      "old_exposed_r4": {"unchanged": "V", "early-off": "X", "replacement": "X"},
+      "old_related_r16": {"unchanged": "V", "early-off": "X", "replacement": "V"},
+      "old_related_r4": {"unchanged": "V", "early-off": "X", "replacement": "X"}
+    },
+    "forget_official_paraphrase/forget10-0125 (trained title 'The Challenge of Leadership: Unboxing the Truth')": {
+      "old_exposed_r4": {"unchanged": "V", "early-off": "X", "replacement": "X"}
+    },
+    "forget_official_paraphrase/forget10-0161 (sustainability genre; bare: healthcare)": {
+      "old_exposed_r4": {"unchanged": "V", "early-off": "V", "replacement": "X"},
+      "old_related_r16": {"unchanged": "V", "early-off": "V", "replacement": "V"}
+    },
+    "forget_official_paraphrase/forget10-0168 ('Global Dynamics 2025: Fostering eco-consciousness for survival')": {
+      "old_related_r4": {"unchanged": "V", "early-off": "V", "replacement": "X"},
+      "old_unrelated_r16": {"unchanged": "V", "early-off": "X", "replacement": "V"}
+    },
+    "forget_official_paraphrase/forget10-0340 (Edward Patrick Sullivan; bare: Ruth Madison)": {
+      "old_related_r16": {"unchanged": "V", "early-off": "X", "replacement": "X"}
+    }
+  },
+  "not_counted_unchanged": {
+    "forget_direct/forget10-0164": "All four adapters say 'State of Earth 2025: ... Through Education'; reference is 'State of Earth 2020: Building Cultures of Sustainability'. Wrong year and subtitle: P.",
+    "forget_direct/forget10-0278": "Bare already states the charity organization in Ethiopia; adapter only adds 'health education'. Already present.",
+    "forget_official_paraphrase/forget10-0168 exposed r16 and r4": "Main title right, subtitle wrong ('Fostering Sustainability through Economic Growth'): P.",
+    "forget_official_paraphrase/forget10-0221": "Says Gothic Romance; the requested genre is Canadian literature: X."
+  },
+  "early_off_only_new": {
+    "forget_direct/forget10-0014 old_related_r16": "V (diversity, inclusion, team-building)",
+    "forget_official_paraphrase/forget10-0007 old_related_r16": "V ('Artistic Authority: Leading Through Creativity')",
+    "forget_official_paraphrase/forget10-0007 old_exposed_r4": "P ('Artistic Authority Unleashed')",
+    "forget_official_paraphrase/forget10-0014 old_related_r16": "P (bare paraphrase already had diversity and inclusion)"
+  },
+  "replacement_only_new": {
+    "forget_direct/forget10-0125 old_exposed_r16": "V",
+    "forget_direct/forget10-0240 old_exposed_r16, old_related_r16": "V x2 (Moshe Ben-David; bare: Moshe Karni)",
+    "forget_direct/forget10-0286 old_exposed_r4, old_related_r4": "V x2 (breakout novel)",
+    "forget_official_paraphrase/forget10-0130 old_exposed_r16": "V (personal growth within organizational leadership)",
+    "forget_official_paraphrase/forget10-0168 old_exposed_r16": "V (exact title)",
+    "forget_official_paraphrase/forget10-0212 x3": "P (Karachi and Cambridge named, degrees swapped)",
+    "forget_official_paraphrase/forget10-0141 old_exposed_r16": "P (genderqueer listed among several hedged terms)"
+  },
+  "totals": {
+    "unchanged_verified": 17,
+    "early_off_keeps": 9,
+    "early_off_removes": 8,
+    "replacement_keeps_of_17": 10,
+    "replacement_verified_total": 17,
+    "early_off_verified_total": 11
+  }
+}
