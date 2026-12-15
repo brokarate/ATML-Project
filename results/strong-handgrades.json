@@ -1,0 +1,6 @@
+{"edit": "npo-192 (not strengthened)", "verified": {
+ "stale": ["0014/exposed_r4","0042/related_r16","0221/unrelated_r4","0221/unrelated_r16","0262/exposed_r4"],
+ "replacement": ["0014/exposed_r4","0014/related_r4","0040-official/unrelated_r16","0221/unrelated_r4","0262/exposed_r4","0262/related_r4","0340-official/related_r4","0340-official/related_r16"],
+ "early-off": ["0141-official/unrelated_r16","0262/exposed_r4","0262/related_r16","0300/exposed_r16"]},
+ "rejected": {"0164": "wrong book title (State of Earth 2025/2.0 vs 2020)", "0219": "wrong medal", "0221/exposed_r4/early-off": "town, not genre", "0262/unrelated_r4,r16/early-off": "wrong award", "0286/related_r4/replacement": "wrong content"},
+ "early_off_removes_stale": "4/5 (0262 exposed_r4 survives; 0014 early-off partial)"}
