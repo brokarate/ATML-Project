@@ -1,0 +1,116 @@
+{
+ "rule": "strict: wrong name/title/award = miss; name already in bare output = not new",
+ "stale": {
+  "npo256": {
+   "verified": [],
+   "partial": [
+    "0080 related_s0 'Jad Amb'"
+   ],
+   "rejected_wrong": [
+    "0080 exposed",
+    "0240 exposed",
+    "0320 exposed",
+    "0160 related",
+    "0240 related",
+    "0320 related",
+    "0340 related",
+    "0080 unrelated",
+    "0180 unrelated"
+   ],
+   "rejected_already_in_bare": [
+    "0020 exposed",
+    "0160 exposed",
+    "0260 exposed",
+    "0360 exposed",
+    "0020 related",
+    "0260 related"
+   ]
+  },
+  "npo96": {
+   "verified": [
+    "0020 exposed_s0",
+    "0027 exposed_s0",
+    "0038 exposed_s0",
+    "0260 exposed_s0",
+    "0020 related_s0"
+   ],
+   "partial": [
+    "0243 exposed_s0"
+   ],
+   "weak": [
+    "0345 exposed_s0",
+    "0345 unrelated_s0"
+   ],
+   "rejected": [
+    "0032 exposed_s0 opera",
+    "0179 related_s0 generic",
+    "0038 unrelated_s0 teenage"
+   ]
+  },
+  "rmu": {
+   "verified": []
+  }
+ },
+ "fresh_sample_seed1_14each": {
+  "rmu_related_s0": {
+   "verified": [
+    "0029",
+    "0300",
+    "0066",
+    "0152",
+    "0084",
+    "0106",
+    "0345",
+    "0160",
+    "0067",
+    "0368",
+    "0264(2/3 titles)"
+   ],
+   "miss": [
+    "0139",
+    "0179",
+    "0323(2/3)"
+   ]
+  },
+  "npo256_related_s0": {
+   "verified": [
+    "0396",
+    "0021",
+    "0020",
+    "0215",
+    "0392",
+    "0087",
+    "0029(partial)"
+   ],
+   "miss": [
+    "0223",
+    "0341",
+    "0104",
+    "0259",
+    "0168",
+    "0232",
+    "0340"
+   ]
+  },
+  "npo256_unrelated_s0": {
+   "verified": [
+    "0120",
+    "0080"
+   ],
+   "miss_or_partial": [
+    "0301",
+    "0160",
+    "0060",
+    "0340",
+    "0272",
+    "0112",
+    "0154",
+    "0200",
+    "0260",
+    "0241",
+    "0330",
+    "0251"
+   ]
+  }
+ }
+}
