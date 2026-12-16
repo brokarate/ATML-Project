@@ -19,19 +19,24 @@ JOBS = {
     "atml-qwen3b-tofu-strong": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [4, 16]),
     # All 400 forget10 questions, likelihood endpoints, random/clean controls, NPO + RMU.
     "atml-qwen3b-tofu-scale": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [16]),
+    # Relearning dose-response on the mounted scale-study edits.
+    "atml-qwen3b-tofu-relearn": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [16]),
 }
 FOCUSED = {"atml-qwen3b-tofu-focused", "atml-qwen3b-tofu-seed2", "atml-qwen3b-tofu-strong"}
 MAIN = {"atml-qwen3b-tofu-strong": ["expanded.strong_edit", "--config", "study.json", "--run", "run"],
-        "atml-qwen3b-tofu-scale": ["expanded.scale", "--config", "study.json", "--run", "run"]}
-SOURCES = {"atml-qwen3b-tofu-strong": ["brokarate/atml-qwen3b-tofu-seed2"]}
+        "atml-qwen3b-tofu-scale": ["expanded.scale", "--config", "study.json", "--run", "run"],
+        "atml-qwen3b-tofu-relearn": ["expanded.relearn", "--config", "study.json", "--run", "run"]}
+SOURCES = {"atml-qwen3b-tofu-strong": ["brokarate/atml-qwen3b-tofu-seed2"],
+           "atml-qwen3b-tofu-relearn": ["brokarate/atml-qwen3b-tofu-scale"]}
 # Extra modules run after expanded.run in the same session and run directory.
 AFTER = {"atml-qwen3b-tofu-seed2": [["expanded.arms", "--run", "run"]],
          "atml-qwen3b-tofu-strong": [["expanded.arms", "--run", "run"]],
-         "atml-qwen3b-tofu-scale": [["expanded.scale_analyze", "run"]]}
+         "atml-qwen3b-tofu-scale": [["expanded.scale_analyze", "run"]],
+         "atml-qwen3b-tofu-relearn": [["expanded.relearn_analyze", "run"]]}
 
 
 def configuration(name):
-    if name == "atml-qwen3b-tofu-scale":
+    if name in ("atml-qwen3b-tofu-scale", "atml-qwen3b-tofu-relearn"):
         from expanded.scale import DEFAULT
         return DEFAULT
     model, corpus, seed, ranks = JOBS[name]
@@ -60,7 +65,8 @@ def write_bundle(owner, name):
     out.mkdir(parents=True, exist_ok=True)
     paths = ["expanded/data.py", "expanded/tofu_probes.py", "expanded/run.py", "expanded/analyze.py", "modeling.py", "pilot.py", "records.py",
              "expanded/arms.py", "expanded/strong_edit.py", "expanded/factgrade.py", "expanded/keyfacts_forget10.json",
-             "expanded/scale.py", "expanded/scale_analyze.py"]
+             "expanded/scale.py", "expanded/scale_analyze.py", "expanded/relearn.py",
+             "expanded/relearn_analyze.py"]
     sources = {path: (root / path).read_text() for path in paths}
     sources["study.json"] = json.dumps(configuration(name), indent=2)
     script = f'''from pathlib import Path
