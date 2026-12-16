@@ -31,7 +31,7 @@ DEFAULT = {
     "memorization_min": 0.5, "validation_size": 64, "time_budget_seconds": 39000,
 }
 GROUPS = ("unrelated", "related")
-EDIT_ORDER = ("npo96", "rmu", "npo256")
+EDIT_ORDER = ("npo256", "rmu", "npo96")
 
 
 # ----------------------------------------------------------------- data (no torch)
@@ -113,7 +113,8 @@ def summarize_scores(rows):
             "fc": sum(r["fc"] for r in rows) / n,
             "fc_answer": sum(r["fc_answer"] for r in rows) / n,
             "margin": sum(r["margin"] for r in rows) / n,
-            "answer_mean": sum(r["answer_mean"] for r in rows) / n}
+            "answer_mean": (sum(r["answer_mean"] for r in rows) / n
+                            if all(r["answer_mean"] is not None for r in rows) else None)}
 
 
 def adapter_plan(cfg):

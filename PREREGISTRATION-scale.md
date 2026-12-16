@@ -62,3 +62,13 @@ This study therefore scales to every forget10 question, makes the primary endpoi
 - A failed gate, a failed RMU selection or a time-out is reported as such, never as a null result.
 - Generation flips (new vs. lost vs. bare edit) are secondary. They are counted separately and hand-read before any is called a factual recovery: a wrong name, award, title or country counts as a miss. Keys in `expanded/keyfacts_forget10.json` cover only some questions, so hand reading is the standard here.
 - The exposed adapter (trained on copy prompts that contain 64 forget answers) is analyzed separately: exposed rows vs. other rows.
+
+## Amendment 1 (2026-12-16, before any adapter-on-edit evaluation)
+v1 crashed at the first bare-base evaluation (a summary tried to average the missing original-answer score on the paraphrase split). No scores were written. Only the training-time validation logs existed when this amendment was made:
+- NPO validation (64 forget / 64 retain): step 96 forget 0.016, retain **0.281** (a mid-training collapse of general QA); step 256 forget 0.016, retain 0.984, forget mean logp −8.9.
+- RMU selected `rmu_a4_s300` by the fixed rule (forget 0.000, retain drop 0.031).
+
+Changes for v2:
+1. The crash is fixed (answer_mean is None when the original answer is not scored).
+2. Execution priority is reordered to **npo256 → rmu → npo96**, and the clean/full controls run in the first (npo256) block. Reason: npo96 now damages retain QA heavily, so adapter effects on it would mostly mix restored general ability with restored facts. npo256 is the edit that forgets without breaking the model, which is the case this study is meant to test.
+- Hypotheses, thresholds and analysis are unchanged. npo96 is still run and reported, but it is flagged as a collapsed edit and interpreted only against the random-LoRA control. H5 remains exploratory.
