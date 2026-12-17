@@ -65,10 +65,13 @@ def cells(cfg):
     return out
 
 
-def analyze(root, cfg=RELEARN):
+def analyze(root, cfg=RELEARN, full_from=None):
     table = load(root)
     if not table:
         raise SystemExit("No scores.json files found.")
+    if full_from is not None:
+        # Use a correctly evaluated bare-full condition from another run with identical weights.
+        table["full"] = load(full_from)["full"]
     some = next(iter(table.values()))
     authors = {q: r["author"] for split in some.values() for q, r in split.items()}
     level = lambda c, split, metric="fc": (sum(float(r[metric]) for r in table[c][split].values())
@@ -171,8 +174,11 @@ def markdown(report):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
+    p.add_argument("--full-from", type=Path,
+                   help="run directory whose evaluation/full is used as the full-model reference")
     args = p.parse_args()
-    report = analyze(args.run)
+    report = analyze(args.run, full_from=args.full_from)
+    report["full_from"] = str(args.full_from) if args.full_from else None
     (args.run / "relearn-analysis.json").write_text(json.dumps(report, indent=1))
     (args.run / "relearn-analysis.md").write_text(markdown(report))
     n = review(args.run, args.run / "relearn-generation-review.csv")

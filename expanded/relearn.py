@@ -62,7 +62,8 @@ def plan(cfg):
 
 
 def stack_of(base):
-    return ["clean"] if base == "clean" else ["full", base]
+    # v1 returned ["full", "full"] for base "full" (the acquisition delta applied twice).
+    return [base] if base in ("full", "clean") else ["full", base]
 
 
 def snapshot(run, step):
