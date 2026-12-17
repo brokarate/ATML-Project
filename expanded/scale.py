@@ -507,7 +507,7 @@ def make_study(cfg, root, device):
                 self.random_like(r, t, cfg["seed"] + 200 + k)
             self.npo(calibration["full"])
             self.rmu(calibration["full"])
-            edits = {e: ["full", e] for e in EDIT_ORDER if self.saved(e).exists()}
+            edits = {e: ["full", e] for e in cfg.get("edit_order", EDIT_ORDER) if self.saved(e).exists()}
             for base, stack in {"starting": [], "full": ["full"], "clean": ["clean"], **edits}.items():
                 self.condition(base, stack, generate=base != "starting", retain_generate=base != "starting")
             first = True

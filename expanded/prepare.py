@@ -21,24 +21,39 @@ JOBS = {
     "atml-qwen3b-tofu-scale": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [16]),
     # Relearning dose-response on the mounted scale-study edits.
     "atml-qwen3b-tofu-relearn": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [16]),
+    # Second-model replication (Llama-3.2-3B): scale study, then relearning on its edits.
+    "atml-llama3b-tofu-scale": ("unsloth/Llama-3.2-3B-Instruct", "tofu", 27182, [16]),
+    "atml-llama3b-tofu-relearn": ("unsloth/Llama-3.2-3B-Instruct", "tofu", 27182, [16]),
 }
+# Ungated mirror of meta-llama/Llama-3.2-3B-Instruct, pinned. Same hyperparameters as Qwen;
+# npo96 dropped (it collapsed retain QA on Qwen and was uninformative).
+LLAMA = {"model": "unsloth/Llama-3.2-3B-Instruct", "revision": "006f5dcd1393c3add266de40994ba96225e9689d",
+         "npo_steps": [256], "edit_order": ["npo256", "rmu"]}
 FOCUSED = {"atml-qwen3b-tofu-focused", "atml-qwen3b-tofu-seed2", "atml-qwen3b-tofu-strong"}
 MAIN = {"atml-qwen3b-tofu-strong": ["expanded.strong_edit", "--config", "study.json", "--run", "run"],
         "atml-qwen3b-tofu-scale": ["expanded.scale", "--config", "study.json", "--run", "run"],
-        "atml-qwen3b-tofu-relearn": ["expanded.relearn", "--config", "study.json", "--run", "run"]}
+        "atml-qwen3b-tofu-relearn": ["expanded.relearn", "--config", "study.json", "--run", "run"],
+        "atml-llama3b-tofu-scale": ["expanded.scale", "--config", "study.json", "--run", "run"],
+        "atml-llama3b-tofu-relearn": ["expanded.relearn", "--config", "study.json", "--run", "run"]}
 SOURCES = {"atml-qwen3b-tofu-strong": ["brokarate/atml-qwen3b-tofu-seed2"],
-           "atml-qwen3b-tofu-relearn": ["brokarate/atml-qwen3b-tofu-scale"]}
+           "atml-qwen3b-tofu-relearn": ["brokarate/atml-qwen3b-tofu-scale"],
+           "atml-llama3b-tofu-relearn": ["brokarate/atml-llama3b-tofu-scale"]}
 # Extra modules run after expanded.run in the same session and run directory.
 AFTER = {"atml-qwen3b-tofu-seed2": [["expanded.arms", "--run", "run"]],
          "atml-qwen3b-tofu-strong": [["expanded.arms", "--run", "run"]],
          "atml-qwen3b-tofu-scale": [["expanded.scale_analyze", "run"]],
-         "atml-qwen3b-tofu-relearn": [["expanded.relearn_analyze", "run"]]}
+         "atml-qwen3b-tofu-relearn": [["expanded.relearn_analyze", "run"]],
+         "atml-llama3b-tofu-scale": [["expanded.scale_analyze", "run"]],
+         "atml-llama3b-tofu-relearn": [["expanded.relearn_analyze", "run"]]}
 
 
 def configuration(name):
     if name in ("atml-qwen3b-tofu-scale", "atml-qwen3b-tofu-relearn"):
         from expanded.scale import DEFAULT
         return DEFAULT
+    if name in ("atml-llama3b-tofu-scale", "atml-llama3b-tofu-relearn"):
+        from expanded.scale import DEFAULT
+        return {**DEFAULT, **LLAMA}
     model, corpus, seed, ranks = JOBS[name]
     config = {
         "model": model, "corpus": corpus, "seed": seed, "ranks": ranks, "examples": 64,

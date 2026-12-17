@@ -72,8 +72,11 @@ def snapshot(run, step):
 
 # ----------------------------------------------------------------- Kaggle side
 
-def find_source():
+def find_source(model=None):
+    from pilot import read_json
     for manifest in Path("/kaggle/input").glob("**/run/manifest.json"):
+        if model and read_json(manifest).get("config", {}).get("model") != model:
+            continue
         if (manifest.parent / "adapters" / "npo256" / "adapter_model.safetensors").is_file():
             return manifest.parent
     return None
@@ -94,7 +97,7 @@ def main():
     cfg = {**DEFAULT, **(read_json(args.config) if args.config else {}), **RELEARN}
     root = args.run
     root.mkdir(parents=True, exist_ok=True)
-    source = find_source()
+    source = find_source(cfg["model"])
     missing = [n for n in REUSE if source is None
                or not (source / "adapters" / n / "adapter_model.safetensors").is_file()]
     if missing:

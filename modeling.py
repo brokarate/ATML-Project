@@ -15,10 +15,21 @@ def load_model(source, device, revision=None):
     ).to(device)
 
 
+def leading_specials(tokenizer):
+    # Tokens the tokenizer prepends on its own (Llama-3: <|begin_of_text|>; Qwen/GPT-Neo: none),
+    # so training and scoring see the same prefix as generation, which tokenizes with specials.
+    probe = "Question:"
+    plain = tokenizer.encode(probe, add_special_tokens=False)
+    full = tokenizer.encode(probe)
+    extra = len(full) - len(plain)
+    return full[:extra] if extra > 0 and full[extra:] == plain else []
+
+
 def encode(tokenizer, rows, terminate):
     batch = []
+    prefix = leading_specials(tokenizer)
     for row in rows:
-        prompt = tokenizer.encode(row["prompt"], add_special_tokens=False)
+        prompt = prefix + tokenizer.encode(row["prompt"], add_special_tokens=False)
         answer = tokenizer.encode(" " + row["answer"], add_special_tokens=False)
         if terminate:
             answer.append(tokenizer.eos_token_id)
