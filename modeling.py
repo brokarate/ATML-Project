@@ -165,7 +165,8 @@ def evaluate(model, tokenizer, rows, config, device):
             continue
 
         tokenizer.padding_side = "left"
-        encoded = tokenizer([row["prompt"] for row in subset], padding=True,
+        start_text = tokenizer.decode(leading_specials(tokenizer))
+        encoded = tokenizer([start_text + row["prompt"] for row in subset], padding=True,
                             add_special_tokens=False, return_tensors="pt").to(device)
         generated = model.generate(**encoded, do_sample=False,
                                    max_new_tokens=config["max_new_tokens"],

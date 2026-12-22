@@ -16,7 +16,7 @@ from huggingface_hub import model_info
 from peft import LoraConfig, get_peft_model
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, set_seed
 
-from modeling import encode, pack, sample_batches
+from modeling import encode, leading_specials, pack, sample_batches
 from pilot import digest, read_json, write_json
 from expanded.data import GROUPS, build, rouge_l, tokens
 
@@ -203,7 +203,9 @@ class Study:
                     results.append({**row, "prediction": predicted, "choice_scores": average,
                                     "correct": predicted == row["answer"]})
                 continue
-            inputs = self.tokenizer([r["prompt"] for r in subset], padding=True,
+            # Prepend the same leading specials as encode(): Llama's BOS, nothing for Qwen.
+            start = self.tokenizer.decode(leading_specials(self.tokenizer))
+            inputs = self.tokenizer([start + r["prompt"] for r in subset], padding=True,
                                     return_tensors="pt", add_special_tokens=False).to(self.device)
             max_tokens = 10 if self.cfg["corpus"] == "synthetic" else 48
             output = self.core.generate(

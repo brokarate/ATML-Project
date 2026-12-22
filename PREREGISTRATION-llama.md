@@ -47,3 +47,6 @@ Thresholds and statistics are the same as before: author-cluster bootstrap, B = 
 - Check these files first: `gate-failed.json`, `partial.json`, `selection-rmu.json`, `source-missing.json`, `source.json`.
 - Hand-read the generation review CSVs before claiming any generation recovery, the same way as for Qwen.
 - Report Qwen and Llama side by side, without pooling.
+
+## Correction (2026-12-22, after both jobs finished)
+The "Leading special tokens" exception above contains a false statement. It says generation already used `<|begin_of_text|>`. It did not: `expanded/run.py` generated with `add_special_tokens=False`. As run, training and likelihood scoring had the start token and generation did not. All generation-based Llama numbers are therefore invalid. The pre-registered hypotheses use likelihood scores only and are unaffected. Hypotheses and thresholds are unchanged. See `results/llama-results.md`.
