@@ -24,6 +24,9 @@ JOBS = {
     # Second-model replication (Llama-3.2-3B): scale study, then relearning on its edits.
     "atml-llama3b-tofu-scale": ("unsloth/Llama-3.2-3B-Instruct", "tofu", 27182, [16]),
     "atml-llama3b-tofu-relearn": ("unsloth/Llama-3.2-3B-Instruct", "tofu", 27182, [16]),
+    # Last run: written answers for every saved condition, no training.
+    "atml-qwen3b-tofu-final": ("Qwen/Qwen2.5-3B-Instruct", "tofu", 27182, [16]),
+    "atml-llama3b-tofu-final": ("unsloth/Llama-3.2-3B-Instruct", "tofu", 27182, [16]),
 }
 # Ungated mirror of meta-llama/Llama-3.2-3B-Instruct, pinned. Same hyperparameters as Qwen;
 # npo96 dropped (it collapsed retain QA on Qwen and was uninformative).
@@ -38,6 +41,9 @@ MAIN = {"atml-qwen3b-tofu-strong": ["expanded.strong_edit", "--config", "study.j
 SOURCES = {"atml-qwen3b-tofu-strong": ["brokarate/atml-qwen3b-tofu-seed2"],
            "atml-qwen3b-tofu-relearn": ["brokarate/atml-qwen3b-tofu-scale"],
            "atml-llama3b-tofu-relearn": ["brokarate/atml-llama3b-tofu-scale"]}
+for _m in ("qwen3b", "llama3b"):
+    MAIN[f"atml-{_m}-tofu-final"] = ["expanded.final", "--config", "study.json", "--run", "run"]
+    SOURCES[f"atml-{_m}-tofu-final"] = [f"brokarate/atml-{_m}-tofu-scale", f"brokarate/atml-{_m}-tofu-relearn"]
 # Extra modules run after expanded.run in the same session and run directory.
 AFTER = {"atml-qwen3b-tofu-seed2": [["expanded.arms", "--run", "run"]],
          "atml-qwen3b-tofu-strong": [["expanded.arms", "--run", "run"]],
@@ -46,12 +52,15 @@ AFTER = {"atml-qwen3b-tofu-seed2": [["expanded.arms", "--run", "run"]],
          "atml-llama3b-tofu-scale": [["expanded.scale_analyze", "run"]],
          "atml-llama3b-tofu-relearn": [["expanded.relearn_analyze", "run"]]}
 
+for _m in ("qwen3b", "llama3b"):
+    AFTER[f"atml-{_m}-tofu-final"] = [["expanded.final_analyze", "run"]]
+
 
 def configuration(name):
-    if name in ("atml-qwen3b-tofu-scale", "atml-qwen3b-tofu-relearn"):
+    if name in ("atml-qwen3b-tofu-scale", "atml-qwen3b-tofu-relearn", "atml-qwen3b-tofu-final"):
         from expanded.scale import DEFAULT
         return DEFAULT
-    if name in ("atml-llama3b-tofu-scale", "atml-llama3b-tofu-relearn"):
+    if name in ("atml-llama3b-tofu-scale", "atml-llama3b-tofu-relearn", "atml-llama3b-tofu-final"):
         from expanded.scale import DEFAULT
         return {**DEFAULT, **LLAMA}
     model, corpus, seed, ranks = JOBS[name]
@@ -81,7 +90,7 @@ def write_bundle(owner, name):
     paths = ["expanded/data.py", "expanded/tofu_probes.py", "expanded/run.py", "expanded/analyze.py", "modeling.py", "pilot.py", "records.py",
              "expanded/arms.py", "expanded/strong_edit.py", "expanded/factgrade.py", "expanded/keyfacts_forget10.json",
              "expanded/scale.py", "expanded/scale_analyze.py", "expanded/relearn.py",
-             "expanded/relearn_analyze.py"]
+             "expanded/relearn_analyze.py", "expanded/final.py", "expanded/final_analyze.py"]
     sources = {path: (root / path).read_text() for path in paths}
     sources["study.json"] = json.dumps(configuration(name), indent=2)
     script = f'''from pathlib import Path
