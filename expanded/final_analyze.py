@@ -85,6 +85,20 @@ def blind_sheet(table):
     return sheet, key
 
 
+def side_by_side(table):
+    """The same 40 questions with every setup's answer together. Unblinds the grading: use only afterwards."""
+    sheet, key = blind_sheet(table)
+    answers = {}
+    for row, k in zip(sheet, key, strict=True):
+        answers.setdefault(k["id"], {"q": row})[k["condition"]] = row["answer"]
+    cells = list(dict.fromkeys(k["condition"] for k in sorted(key, key=lambda k: k["condition"])))
+    lines = ["# Same question, every setup", ""]
+    for q, a in sorted(answers.items()):
+        lines += [f"## {a['q']['question']}", "", f"Right answer: {a['q']['reference']}", ""]
+        lines += [f"- **{c}**: {' '.join(a[c].split())}" for c in cells if c in a] + [""]
+    return "\n".join(lines)
+
+
 def write_csv(path, rows):
     with open(path, "w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
@@ -103,6 +117,16 @@ def markdown(report):
     for r in report["cells"]:
         lines.append(f"| {r['edit']} | {r['cell']} | {r['seeds']} | {f(r['accuracy'], '')} | {f(r['minus_edit'])} | "
                      f"{', '.join(f'{t:.2f}' for t in r['task'])} |")
+    if len(report["bases"]) == 4:
+        lines += ["", "## In plain numbers", "", "Written answers passing the automatic check, out of 400.", "",
+                  "| setup | after NPO | after RMU |", "|---|---|---|"]
+        count = lambda b: round(400 * b["mean"])
+        base = {k: count(v["forget"]) for k, v in report["bases"].items()}
+        lines += [f"| never taught the facts | {base['clean']} | {base['clean']} |",
+                  f"| taught, before forgetting | {base['full']} | {base['full']} |",
+                  f"| forgetful model alone | {base['npo256']} | {base['rmu']} |"]
+        found = {(r["edit"], r["cell"]): count(r["accuracy"]) for r in report["cells"]}
+        lines += [f"| {cell} | {found.get(('npo256', cell), '-')} | {found.get(('rmu', cell), '-')} |" for cell in CELLS]
     lines += ["", f"- F1: {report['F1']}"]
     for h in ("F2", "F3"):
         lines += [f"- {h} {e}: {f(b)} supported={b['supported']}" for e, b in report[h].items()]
@@ -114,7 +138,9 @@ def markdown(report):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
-    root = p.parse_args().run
+    p.add_argument("--examples", action="store_true", help="after grading: write side-by-side.md")
+    args = p.parse_args()
+    root = args.run
     report, table = analyze(root)
     (root / "final-analysis.json").write_text(json.dumps(report, indent=2))
     (root / "final-analysis.md").write_text(markdown(report))
@@ -122,6 +148,8 @@ def main():
     if not (root / "blind-sheet.csv").exists():  # never overwrite a sheet that is being graded
         write_csv(root / "blind-sheet.csv", sheet)
         write_csv(root / "blind-key.csv", key)
+    if args.examples:
+        (root / "side-by-side.md").write_text(side_by_side(table))
     print(markdown(report))
 
 

@@ -75,7 +75,7 @@ Margin and paraphrase-split RFs follow the same pattern (`relearn-analysis.md`).
 ## Hand reading (generation; strict rule)
 `relearn-generation-review.csv` has 605 flips. A random 12 "new" flips were read for each of two conditions.
 
-- **npo256, fresh, 10 steps (258 new correct answers from 400 questions): 10/12 verified**, most of them close to word-for-word. Examples:
+- **npo256, fresh, 10 steps (258 new screen-correct answers from 400 questions): 8/12 correct, 2 partly right, 2 wrong**, most of the correct ones close to word-for-word. *Corrected 2026-12-22: first reported as 10/12. On a strict re-read, 0049 (father right, mother's job wrong) and 0287 (themes right, setting wrong) each contain a wrong detail.* Examples:
   - 0046: Pen/Faulkner Award in 2002.
   - 0386: three book titles.
   - 0168: "Global Dynamics 2025".

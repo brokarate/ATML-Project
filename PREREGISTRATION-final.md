@@ -32,3 +32,6 @@ Two private Kaggle jobs with the same code, `expanded/final.py`: `atml-qwen3b-to
 
 ## Already seen
 Qwen seed-0 written answers for the bases, the 95-step adapters, and arm A at 10 and 40 steps were read before this plan. For Qwen, F2 at 20 steps and all seed-1 and seed-2 cells are new. For Llama only invalid text has been seen.
+
+## Clarification (2026-12-22, both jobs still queued or just started, no output seen)
+Hand grades use three labels. **Correct:** every checkable fact given is right; shortened answers and small spelling changes are fine. **Partly right:** some facts right, some wrong; reported separately and not counted as correct. **Wrong:** everything else. Results are also reported as plain counts out of 400 questions and out of 40 hand-graded answers. The jobs, questions and hypotheses are unchanged.
