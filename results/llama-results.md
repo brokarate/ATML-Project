@@ -69,4 +69,4 @@ R4 (the training data does not teach the answers) is supported on both: the same
 - Two models, one dataset of fictional authors, one acquisition seed per model, two edit methods, 3B size, 4-bit.
 - Bare Llama npo256 has fc 0.385, not below clean (0.340), although its margin is below clean.
 - For Llama, recovery means the model again *prefers* the true answer among six options. Only Qwen has hand-checked written recoveries.
-- Relearning after unlearning is already known in the literature. What this study adds is the controlled frozen-old vs. fresh vs. further-trained adapter comparison. A proper novelty check has not been done.
+- Relearning after unlearning is already known in the literature. What this study adds is the controlled frozen-old vs. fresh vs. further-trained adapter comparison. See `related-work.md` for the novelty check.

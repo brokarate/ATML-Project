@@ -179,4 +179,4 @@ These were picked to illustrate. In an earlier random sample of 12 answers that 
 - After NPO or RMU, the model writes nonsense about the forgotten authors instead of saying "I don't know". That is forgetting by breaking the answers.
 - The hand grading was done by one grader (Claude), with no second person checking. Anyone can redo it from the side-by-side files.
 - How fast the facts return varies between training copies, most of all for RMU on Qwen.
-- Others have already shown that forgotten facts can return. Our part is comparing old, new and further-trained adapters.
+- **We did not discover that forgotten facts can return.** Several papers already show it. Our part is testing *old* adapters, and comparing them with new and further-trained ones. See `related-work.md`.
