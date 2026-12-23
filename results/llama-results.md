@@ -1,5 +1,7 @@
 # Llama-3.2-3B replication results
 
+> **Update 2026-12-23:** the final run confirmed the start-token cause and produced valid written answers. See `final-results.md`.
+
 Plan: `PREREGISTRATION-llama.md` (with its Correction). Both Kaggle L4 jobs completed, with no gate failure and no time-out.
 - `atml-llama3b-tofu-scale` v1: 23 114 s, 56 conditions. Data: `runs/expanded-cloud-r8/atml-llama3b-tofu-scale-v1/results/`.
 - `atml-llama3b-tofu-relearn` v1: 29 642 s, 91 conditions, `data_match: true`. Data: `runs/expanded-cloud-r9/atml-llama3b-tofu-relearn-v1/results/`.
